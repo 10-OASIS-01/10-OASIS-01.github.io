@@ -132,19 +132,21 @@ export default function MainContent() {
           </ul>
           {sortedNews.length > NEWS_VISIBLE_COUNT && (
             <button
+              type="button"
               className="disclosure-button"
               aria-expanded={newsExpanded}
               aria-controls="news-list"
-              onClick={() => setNewsExpanded(!newsExpanded)}
+              onClick={() => setNewsExpanded((expanded) => !expanded)}
             >
+              {/* Keep labels mounted because browser translation replaces their text nodes. */}
+              <span hidden={newsExpanded}>
+                {`All ${sortedNews.length} updates`}
+              </span>
+              <span hidden={!newsExpanded}>Show less</span>
               {newsExpanded ? (
-                <>
-                  Show less <ChevronUp size={15} />
-                </>
+                <ChevronUp size={15} aria-hidden="true" />
               ) : (
-                <>
-                  All {sortedNews.length} updates <ChevronDown size={15} />
-                </>
+                <ChevronDown size={15} aria-hidden="true" />
               )}
             </button>
           )}
