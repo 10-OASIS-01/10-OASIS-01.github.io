@@ -22,7 +22,7 @@ export const personalInfo: PersonalInfo = {
   ],
   university: "National University of Singapore",
   location: "Shenzhen, China",
-  email: "yibin.leon.liu😊outlook.com",
+  email: "yibin.leon.liu😉gmail.com",
 
   // Hero Section
   heroQuote: "Live, travel, adventure, bless, and don't be sorry.",
