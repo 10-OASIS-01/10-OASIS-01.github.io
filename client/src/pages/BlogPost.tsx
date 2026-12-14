@@ -112,43 +112,47 @@ export default function BlogPostPage({ slug }: BlogPostPageProps) {
       <Navigation />
       <main id="main-content" className="article-page">
         <header className="article-header site-shell">
-          <a href="/blog/" className="back-link">
-            <ArrowLeft size={16} aria-hidden="true" />
-            Back to the blog
-          </a>
-          <ul className="plain-tags" aria-label="Topics">
-            {post.tags.map((tag) => (
-              <li key={tag}>{tag}</li>
-            ))}
-          </ul>
+          <div className="article-context">
+            <a href="/blog/" className="back-link">
+              <ArrowLeft size={16} aria-hidden="true" />
+              Back to the blog
+            </a>
+            <ul className="plain-tags" aria-label="Topics">
+              {post.tags.map((tag) => (
+                <li key={tag}>{tag}</li>
+              ))}
+            </ul>
+          </div>
           <h1>{post.title}</h1>
           <p className="article-subtitle">{post.subtitle}</p>
-          <div className="article-meta">
-            <span>
-              By <strong>{post.author}</strong>
-            </span>
-            <span>
-              <CalendarDays size={15} aria-hidden="true" />
-              <time dateTime={post.publishedAt}>
-                {formatBlogDate(post.publishedAt)}
-              </time>
-            </span>
-            <span>
-              <Clock3 size={15} aria-hidden="true" />
-              {post.readTime}
-            </span>
-            {post.updatedAt !== post.publishedAt && (
+          <div className="article-byline">
+            <div className="article-meta">
               <span>
-                <RefreshCw size={15} aria-hidden="true" />
-                Updated {formatBlogDate(post.updatedAt)}
+                By <strong>{post.author}</strong>
               </span>
-            )}
+              <span>
+                <CalendarDays size={15} aria-hidden="true" />
+                <time dateTime={post.publishedAt}>
+                  {formatBlogDate(post.publishedAt)}
+                </time>
+              </span>
+              <span>
+                <Clock3 size={15} aria-hidden="true" />
+                {post.readTime}
+              </span>
+              {post.updatedAt !== post.publishedAt && (
+                <span>
+                  <RefreshCw size={15} aria-hidden="true" />
+                  Updated {formatBlogDate(post.updatedAt)}
+                </span>
+              )}
+            </div>
+            <ShareButtons
+              title={post.title}
+              text={post.excerpt}
+              url={canonical}
+            />
           </div>
-          <ShareButtons
-            title={post.title}
-            text={post.excerpt}
-            url={canonical}
-          />
         </header>
         <div className="site-shell article-layout">
           <div className="article-body">
@@ -158,7 +162,14 @@ export default function BlogPostPage({ slug }: BlogPostPageProps) {
                   ? "/assets/optimized/long-journey-1280.webp"
                   : post.ogImage
               }
+              srcSet={
+                post.ogImage === "/assets/long-journey.jpg"
+                  ? "/assets/optimized/long-journey-640.webp 640w, /assets/optimized/long-journey-1280.webp 1280w"
+                  : undefined
+              }
+              sizes="(min-width: 1280px) 950px, (min-width: 1024px) calc(100vw - 340px), (min-width: 640px) calc(100vw - 96px), calc(100vw - 40px)"
               alt="A long mountain trail leading toward distant peaks"
+              fetchPriority="high"
               width="1200"
               height="630"
               className="article-cover"

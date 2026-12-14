@@ -23,61 +23,55 @@ export default function Blog() {
       <Navigation />
       <main id="main-content" className="site-shell blog-index">
         <header className="blog-heading">
-          <p className="eyebrow">Writing & resources</p>
           <h1>Blog</h1>
           <p>{blogConfig.description}</p>
         </header>
         <div className="blog-layout">
-          <section className="blog-posts" aria-label="Articles">
-            {blogPosts.map((post) => (
-              <article className="blog-entry" key={post.id}>
-                <div className="entry-meta">
-                  <time dateTime={post.publishedAt}>
-                    {formatBlogDate(post.publishedAt)}
-                  </time>
-                  <span>{post.readTime}</span>
-                </div>
-                <h2>
-                  <a href={`/blog/${post.slug}/`}>{post.title}</a>
-                </h2>
-                <p className="entry-excerpt">{post.excerpt}</p>
-                <a
-                  className="blog-entry-image"
-                  href={`/blog/${post.slug}/`}
-                  aria-label={`Read ${post.title}`}
-                >
+          <section className="blog-posts" aria-labelledby="articles-title">
+            <h2 id="articles-title">Articles</h2>
+            {[...blogPosts]
+              .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+              .map((post) => (
+                <article className="blog-entry" key={post.id}>
+                  <div className="blog-entry-content">
+                    <div className="entry-meta">
+                      <time dateTime={post.publishedAt}>
+                        {formatBlogDate(post.publishedAt)}
+                      </time>
+                      <span>{post.readTime}</span>
+                    </div>
+                    <h3>
+                      <a href={`/blog/${post.slug}/`}>
+                        {post.title}{" "}
+                        <ArrowUpRight size={15} aria-hidden="true" />
+                      </a>
+                    </h3>
+                    <p className="entry-excerpt">
+                      {post.subtitle || post.excerpt}
+                    </p>
+                    <ul className="plain-tags" aria-label="Topics">
+                      {post.tags.map((tag) => (
+                        <li key={tag}>{tag}</li>
+                      ))}
+                    </ul>
+                  </div>
                   <img
+                    className="blog-entry-image"
                     src={
                       post.ogImage === "/assets/long-journey.jpg"
-                        ? "/assets/optimized/long-journey-1280.webp"
+                        ? "/assets/optimized/long-journey-640.webp"
                         : post.ogImage
                     }
-                    srcSet={
-                      post.ogImage === "/assets/long-journey.jpg"
-                        ? "/assets/optimized/long-journey-640.webp 640w, /assets/optimized/long-journey-1280.webp 1280w"
-                        : undefined
-                    }
-                    sizes="(min-width: 1024px) 65vw, 100vw"
-                    width="1200"
-                    height="630"
-                    alt="A long mountain trail leading toward distant peaks"
+                    width="180"
+                    height="120"
+                    alt=""
+                    decoding="async"
                   />
-                </a>
-                <div className="entry-bottom">
-                  <ul className="plain-tags" aria-label="Topics">
-                    {post.tags.map((tag) => (
-                      <li key={tag}>{tag}</li>
-                    ))}
-                  </ul>
-                  <a
-                    className="text-link inline-link"
-                    href={`/blog/${post.slug}/`}
-                  >
-                    Read article <ArrowUpRight size={16} aria-hidden="true" />
-                  </a>
-                </div>
-              </article>
-            ))}
+                </article>
+              ))}
+            {blogPosts.length === 0 && (
+              <p className="entry-excerpt">No articles yet.</p>
+            )}
           </section>
           <aside className="blog-resources" aria-labelledby="resources-title">
             <h2 id="resources-title">Resources</h2>
