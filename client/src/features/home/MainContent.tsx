@@ -100,9 +100,6 @@ export default function MainContent() {
           <p>
             <RichText content={personalInfo.aboutMe.intro} />
           </p>
-          <p>
-            <RichText content={personalInfo.currentRole} />
-          </p>
           <p>{personalInfo.aboutMe.researchFocus}</p>
         </div>
         {personalInfo.aboutMe.researchInterests.length > 0 && (

@@ -12,14 +12,6 @@ export const personalInfo: PersonalInfo = {
   title: "Incoming PhD Student",
   heroSummary: "I study how robots learn, reason, and act in an open world.",
   arrival: "Spring 2027",
-  currentRole: [
-    "Currently a Tech Genius Team Intern (TGT) at ",
-    {
-      text: "Joy Future Academy, JD.COM",
-      url: "https://research.joyai.com/",
-    },
-    ", working on compositional generation for long-horizon and mobile manipulation.",
-  ],
   university: "National University of Singapore",
   location: "Shenzhen, China",
   email: "yibin.leon.liu😉gmail.com",

@@ -51,7 +51,6 @@ export interface PersonalInfo {
   /** Short, explicitly authored introduction for the homepage hero. */
   heroSummary: string;
   arrival: string;
-  currentRole: RichText;
   name: string;
   chineseName: string;
   pronouns: string;

@@ -70,9 +70,9 @@ export const industryExperiences: IndustryExperience[] = [
     },
     employmentType: "Internship",
     highlights: [
-      "I am a Tech Genius Team Intern (TGT) at Joy Future Academy, JD.COM. Working on compositional generation for long-horizon manipulation and mobile manipulation.",
+      "Developing agentic real-to-sim reconstruction, procedural scene generation, and automated embodied data pipelines for JoyNav.",
     ],
-    location: "Shenzhen, Guangdong, China · On-site",
+    location: "Shanghai/Shenzhen, Guangdong, China · On-site",
     duration: "Aug 2026 – Present · 1 mo",
   },
   {
