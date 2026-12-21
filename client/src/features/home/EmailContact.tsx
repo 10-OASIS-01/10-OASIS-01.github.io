@@ -8,7 +8,6 @@ import {
 } from "@/components/ui/popover";
 
 const emailSeparator = "😉";
-const emailAddress = personalInfo.email.replace(emailSeparator, "@");
 
 export default function EmailContact({
   className,
@@ -22,7 +21,7 @@ export default function EmailContact({
 
   const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(emailAddress);
+      await navigator.clipboard.writeText(personalInfo.email);
       setOpen(false);
     } catch {
       setCopyStatus(
@@ -66,7 +65,7 @@ export default function EmailContact({
             {!textLabel && <Copy size={16} aria-hidden="true" />} Copy email
           </button>
           <a
-            href={`mailto:${emailAddress}`}
+            href={`mailto:${personalInfo.email}`}
             onClick={() => setOpen(false)}
           >
             {!textLabel && <Send size={16} aria-hidden="true" />} Send email
