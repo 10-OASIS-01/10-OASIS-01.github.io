@@ -5,63 +5,14 @@ import {
   socialLinks,
   footerContent,
 } from "@/content";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+
+const visitorStatsUrl = "https://mapmyvisitors.com/web/1c2mr";
+const liveVisitorMapUrl =
+  "https://mapmyvisitors.com/map.png?d=OsdhPxdEczfiTFHwqskcKzqDSwDY6eYWewwj-JzD56E&cl=c1cbd0&w=400&t=tt&co=f2f3f1&ct=465760";
 
 export default function Footer() {
-  const visitorContainer = useRef<HTMLDivElement>(null);
-  const [visitorStatus, setVisitorStatus] = useState<
-    "loading" | "ready" | "error"
-  >("loading");
-  const [visitorAttempt, setVisitorAttempt] = useState(0);
-  useEffect(() => {
-    const container = visitorContainer.current;
-    if (!container) return;
-    setVisitorStatus("loading");
-    let ready = false;
-    const timeout = window.setTimeout(() => {
-      if (!ready) setVisitorStatus("error");
-    }, 12000);
-    const markReady = () => {
-      ready = true;
-      window.clearTimeout(timeout);
-      setVisitorStatus("ready");
-    };
-    const inspect = () => {
-      const image = container.querySelector("img");
-      if (
-        (image?.complete && image.naturalWidth > 0) ||
-        container.querySelector("canvas, svg")
-      )
-        markReady();
-    };
-    const onLoad = (event: Event) => {
-      if (
-        event.target instanceof HTMLImageElement ||
-        event.target instanceof HTMLIFrameElement
-      )
-        markReady();
-      else inspect();
-    };
-    const observer = new MutationObserver(inspect);
-    observer.observe(container, { childList: true, subtree: true });
-    container.addEventListener("load", onLoad, true);
-    const script = document.createElement("script");
-    script.id = "mapmyvisitors";
-    script.src =
-      "https://mapmyvisitors.com/map.js?cl=c1cbd0&w=400&t=tt&d=OsdhPxdEczfiTFHwqskcKzqDSwDY6eYWewwj-JzD56E&co=f2f3f1&ct=465760";
-    script.async = true;
-    script.onerror = () => {
-      if (!ready) setVisitorStatus("error");
-    };
-    container.appendChild(script);
-    return () => {
-      window.clearTimeout(timeout);
-      observer.disconnect();
-      container.removeEventListener("load", onLoad, true);
-      script.onerror = null;
-      container.replaceChildren();
-    };
-  }, [visitorAttempt]);
+  const [liveMapReady, setLiveMapReady] = useState(false);
   return (
     <footer className="site-footer">
       <div className="site-shell">
@@ -117,40 +68,47 @@ export default function Footer() {
             <div className="visitor-heading">
               <p id="visitor-title">Visitors</p>
               <a
-                href="https://mapmyvisitors.com/"
+                href={visitorStatsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 MapMyVisitors
               </a>
             </div>
-            <div className="visitor-frame" data-status={visitorStatus}>
-              <div
-                id="mapmyvisitors-container"
-                ref={visitorContainer}
-                className="visitor-map"
+            <a
+              className="visitor-frame"
+              data-live={liveMapReady}
+              href={visitorStatsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open visitor map and statistics on MapMyVisitors"
+            >
+              <img
+                src="/assets/visitor-map-snapshot.png"
+                alt=""
+                width="400"
+                height="208"
+                loading="lazy"
+                decoding="async"
               />
-              {visitorStatus !== "ready" && (
-                <div className="visitor-placeholder">
-                  <p role="status">
-                    {visitorStatus === "loading"
-                      ? "Loading visitor map…"
-                      : "The visitor map is temporarily unavailable."}
-                  </p>
-                  {visitorStatus === "error" && (
-                    <button
-                      type="button"
-                      className="text-link"
-                      onClick={() =>
-                        setVisitorAttempt((attempt) => attempt + 1)
-                      }
-                    >
-                      Retry
-                    </button>
-                  )}
-                </div>
-              )}
-            </div>
+              <img
+                className="visitor-live-map"
+                src={liveVisitorMapUrl}
+                alt=""
+                width="400"
+                height="208"
+                fetchPriority="low"
+                decoding="async"
+                onLoad={(event) =>
+                  setLiveMapReady(event.currentTarget.naturalWidth > 1)
+                }
+              />
+            </a>
+            {!liveMapReady && (
+              <p className="visitor-caption">
+                Map snapshot · <time dateTime="2026-12-25">Dec 25, 2026</time>
+              </p>
+            )}
           </section>
         </div>
         <div className="footer-bottom">

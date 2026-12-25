@@ -1339,66 +1339,31 @@
   color: var(--muted-foreground);
 }
 .visitor-frame {
+  display: block;
   position: relative;
   border: 1px solid var(--border);
   border-radius: 8px;
   overflow: hidden;
 }
-.visitor-frame[data-status="loading"] {
-  aspect-ratio: 1.89;
-}
-.visitor-frame[data-status="error"] {
-  min-height: 112px;
-}
-.visitor-frame[data-status="error"] .visitor-map {
-  position: absolute;
-}
-.visitor-map {
+.visitor-frame img {
   width: 100%;
-  overflow: hidden;
+  height: auto;
 }
-.visitor-map #mapmyvisitors-widget {
-  max-width: 100%;
-  min-height: 0;
-}
-.visitor-map .mapmyvisitors-map {
-  max-width: 100%;
-  /* Override the widget's fixed pixel height when its container narrows. */
-  height: auto !important;
-  aspect-ratio: 2.04;
-  background-size: 100% 100%;
-}
-.visitor-map .mapmyvisitors-visitors {
-  padding-top: 7px;
-  font-family: var(--font-sans);
-}
-.dark .visitor-map .mapmyvisitors-map-container {
-  background-color: #252729 !important;
-}
-.dark .visitor-map .mapmyvisitors-visitors {
-  color: var(--muted-foreground) !important;
-}
-.dark .visitor-map .mapmyvisitors-map {
-  filter: invert(0.9) hue-rotate(180deg) saturate(0.75);
-}
-.visitor-map iframe,
-.visitor-map img,
-.visitor-map canvas {
-  max-width: 100%;
-}
-.visitor-placeholder {
+.visitor-live-map {
   position: absolute;
   inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 24px;
-  text-align: center;
-  font-size: 12px;
+  visibility: hidden;
+}
+.visitor-frame[data-live="true"] .visitor-live-map {
+  visibility: visible;
+}
+.dark .visitor-frame img {
+  filter: invert(0.9) hue-rotate(180deg) saturate(0.75);
+}
+.visitor-caption {
+  margin-top: 6px;
+  font-size: 11px;
   color: var(--muted-foreground);
-  background: var(--background);
 }
 .compact-profile {
   display: flex;
