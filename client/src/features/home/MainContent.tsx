@@ -227,7 +227,6 @@ export default function MainContent() {
                       className="stars-badge"
                       src={pub.githubStars}
                       alt="GitHub repository stars"
-                      width="90"
                       height="20"
                       loading="lazy"
                     />
@@ -337,7 +336,6 @@ export default function MainContent() {
                   className="stars-badge"
                   src={service.githubBadge}
                   alt="GitHub repository stars"
-                  width="90"
                   height="20"
                   loading="lazy"
                 />

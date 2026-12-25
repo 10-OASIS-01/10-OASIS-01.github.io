@@ -48,7 +48,7 @@ export default function Footer() {
     const script = document.createElement("script");
     script.id = "mapmyvisitors";
     script.src =
-      "https://mapmyvisitors.com/map.js?cl=ffffff&w=400&t=tt&d=OsdhPxdEczfiTFHwqskcKzqDSwDY6eYWewwj-JzD56E&co=0f1827";
+      "https://mapmyvisitors.com/map.js?cl=c1cbd0&w=400&t=tt&d=OsdhPxdEczfiTFHwqskcKzqDSwDY6eYWewwj-JzD56E&co=f2f3f1&ct=465760";
     script.async = true;
     script.onerror = () => {
       if (!ready) setVisitorStatus("error");
@@ -113,9 +113,9 @@ export default function Footer() {
               </a>
             </div>
           </div>
-          <section className="visitor-section" aria-label="Visitor statistics">
+          <section className="visitor-section" aria-labelledby="visitor-title">
             <div className="visitor-heading">
-              <h2>Visitors</h2>
+              <p id="visitor-title">Visitors</p>
               <a
                 href="https://mapmyvisitors.com/"
                 target="_blank"
@@ -124,7 +124,7 @@ export default function Footer() {
                 MapMyVisitors
               </a>
             </div>
-            <div className="visitor-frame">
+            <div className="visitor-frame" data-status={visitorStatus}>
               <div
                 id="mapmyvisitors-container"
                 ref={visitorContainer}

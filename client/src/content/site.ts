@@ -31,6 +31,8 @@ export const navigationMenu: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "News", href: "/#news" },
   { label: "Publications", href: "/#publications" },
+  { label: "Experience", href: "/#industry" },
+  { label: "Service", href: "/#service" },
   { label: "Awards", href: "/#awards" },
   { label: "Misc", href: "/#misc" },
   { label: "Blog", href: "/blog/" },

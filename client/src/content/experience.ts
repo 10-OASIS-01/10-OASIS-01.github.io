@@ -16,7 +16,7 @@ export const researchExperiences: ResearchExperience[] = [
       alt: "University of North Carolina at Chapel Hill logo",
     },
     location: "Remote / Chapel Hill, NC, USA",
-    duration: "June 2025 – March 2026",
+    duration: "Jun 2025 – Mar 2026",
     advisors: [
       { name: "Prof. Mingyu Ding", url: "https://dingmyu.github.io/" },
     ],
@@ -29,7 +29,7 @@ export const researchExperiences: ResearchExperience[] = [
       alt: "Shanghai Jiao Tong University logo",
     },
     location: "Onsite / Shanghai, China",
-    duration: "March 2025 – Jan 2026",
+    duration: "Mar 2025 – Jan 2026",
     advisors: [
       { name: "Prof. Yao (Mark) Mu", url: "https://yaomarkmu.github.io/" },
     ],
@@ -43,7 +43,7 @@ export const researchExperiences: ResearchExperience[] = [
     },
     titleLink: "https://pi.cs.tsinghua.edu.cn/",
     location: "Onsite / Beijing, China",
-    duration: "June 2024 – January 2025",
+    duration: "Jun 2024 – Jan 2025",
     advisors: [
       { name: "Prof. Nan Gao", url: "https://nancygao.com/" },
       {
@@ -68,12 +68,11 @@ export const industryExperiences: IndustryExperience[] = [
       src: "/assets/organizations/jd-joyai.png",
       alt: "Joy Future Academy, JD.COM logo",
     },
-    employmentType: "Internship",
     highlights: [
       "Developing agentic real-to-sim reconstruction, procedural scene generation, and automated embodied data pipelines for JoyNav.",
     ],
     location: "Shanghai/Shenzhen, Guangdong, China · On-site",
-    duration: "Aug 2026 – Present · 1 mo",
+    duration: "Aug 2026 – Present",
   },
   {
     id: 1,
@@ -88,28 +87,25 @@ export const industryExperiences: IndustryExperience[] = [
       url: "https://www.antgroup.com/en/technology/",
     },
     highlights: [
-      "Focus: Large-scale Foundation Models for mobile manipulation, including VLA pre-training, post-training, real-robot deployment, and automated benchmark verification.",
+      "Worked on large-scale foundation models for mobile manipulation, including VLA pre-training, post-training, real-robot deployment, and automated benchmark verification.",
     ],
     location: "Shanghai, China",
-    duration: "March 2026 – Present",
+    duration: "Mar 2026 – Aug 2026",
   },
   {
     id: 2,
-    role: "Robotics Agent intern",
+    role: "Robotics Agent Intern",
     logo: {
       src: "/assets/organizations/horizon.png",
       alt: "Horizon Robotics logo",
     },
     org: { name: "Horizon Robotics", url: "https://www.horizon.auto/" },
     parentOrg: { name: "D-Robotics", url: "https://en.d-robotics.cc/" },
-    parentOrgOpen: "（",
     parentOrgPrefix: "",
-    parentOrgClose: "）",
-    titleSeparator: "- ",
     highlights: [
-      "Developing the RDK-agent, building an LLM-powered Copilot for robotics development.",
+      "Developed RDK-agent, an LLM-powered copilot for robotics development.",
     ],
     location: "Beijing, China · Hybrid",
-    duration: "June 2025 – Jan 2026",
+    duration: "Jun 2025 – Jan 2026",
   },
 ];

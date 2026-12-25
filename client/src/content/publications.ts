@@ -20,7 +20,7 @@ export const publications: Publication[] = [
     contribution: "Core contributor",
     links: [
       { text: "Paper", url: "https://arxiv.org/pdf/2610.10409" },
-      { text: "Project Page", url: "https://robotworldai.github.io/#top" },
+      { text: "Project", url: "https://robotworldai.github.io/#top" },
       { text: "Code", url: "https://github.com/robotworldai/robotworld" },
     ],
   },
@@ -38,11 +38,11 @@ export const publications: Publication[] = [
     contribution:
       "Contribute to integrating mobile manipulation ability into Lingbot-VLA",
     links: [
+      { text: "Paper", url: "https://arxiv.org/abs/2607.06403" },
       {
-        text: "Project Page",
+        text: "Project",
         url: "https://technology.robbyant.com/lingbot-vla-v2",
       },
-      { text: "Paper", url: "https://arxiv.org/abs/2607.06403" },
       {
         text: "Model",
         url: "https://huggingface.co/collections/robbyant/lingbot-vla-v2",
@@ -64,11 +64,11 @@ export const publications: Publication[] = [
     links: [
       { text: "Paper", url: "https://arxiv.org/abs/2603.15600" },
       {
-        text: "Project Page",
+        text: "Project",
         url: "https://10-oasis-01.github.io/primo-r1-website/",
       },
       {
-        text: "Model/Dataset",
+        text: "Model",
         url: "https://huggingface.co/collections/LeonOverload/primo-r1",
       },
     ],
@@ -89,12 +89,12 @@ export const publications: Publication[] = [
     links: [
       { text: "Paper", url: "https://arxiv.org/pdf/2510.11027" },
       {
-        text: "Code",
-        url: "https://github.com/OpenGVLab/Vlaser?tab=readme-ov-file",
+        text: "Project",
+        url: "https://internvl.github.io/blog/2025-10-11-Vlaser/",
       },
       {
-        text: "Webpage",
-        url: "https://internvl.github.io/blog/2025-10-11-Vlaser/",
+        text: "Code",
+        url: "https://github.com/OpenGVLab/Vlaser?tab=readme-ov-file",
       },
     ],
   },
@@ -114,8 +114,8 @@ export const publications: Publication[] = [
       "https://img.shields.io/github/stars/RoboTwin-Platform/RoboTwin",
     links: [
       { text: "Paper", url: "https://arxiv.org/pdf/2506.18088" },
-      { text: "Webpage", url: "https://robotwin-platform.github.io" },
-      { text: "Repo", url: "https://github.com/RoboTwin-Platform/RoboTwin" },
+      { text: "Project", url: "https://robotwin-platform.github.io" },
+      { text: "Code", url: "https://github.com/RoboTwin-Platform/RoboTwin" },
     ],
   },
   {

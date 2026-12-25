@@ -20,8 +20,9 @@ export const talks: Talk[] = [
 export const academicService: AcademicService[] = [
   {
     id: 1,
-    role: "Co-Founder of VapourX",
+    role: "Co-founder",
     description: [
+      "of ",
       { text: "VapourX", url: "https://vapour-x.cn" },
       ", an open community for embodied AI beginners, enthusiasts, and researchers.",
     ],
@@ -39,9 +40,9 @@ export const academicService: AcademicService[] = [
     id: 3,
     role: "Contributor",
     description: [
-      "of ",
+      "to ",
       { text: "Embodied-AI-Guide", url: "https://github.com/TianxingChen/Embodied-AI-Guide" },
-      " GitHub repo.",
+      ".",
     ],
     githubBadge: "https://img.shields.io/github/stars/TianxingChen/Embodied-AI-Guide",
   },
@@ -86,7 +87,7 @@ export const awards: Award[] = [
     id: 5,
     year: "2023-10",
     title:
-      "National Level Third Prize in 2023 RoboCup China Competition Simulation 3D League Simulation (RoboCup 2023).",
+      "National Third Prize in the Simulation 3D League at RoboCup China 2023.",
   },
   {
     id: 6,
