@@ -8,6 +8,7 @@ import {
   industryExperiences,
   academicService,
   awards,
+  homeSectionVisibility,
   misc,
   socialLinks,
 } from "@/content";
@@ -325,53 +326,57 @@ export default function MainContent() {
           ))}
         </div>
       </Section>
-      <Section id="service" title="Academic service">
-        <ul className="service-list">
-          {academicService.map((service) => (
-            <li key={service.id}>
-              <strong>{service.role}</strong>{" "}
-              <RichText content={service.description} />
-              {service.githubBadge && (
-                <img
-                  className="stars-badge"
-                  src={service.githubBadge}
-                  alt="GitHub repository stars"
-                  height="20"
-                  loading="lazy"
-                />
-              )}
-            </li>
-          ))}
-        </ul>
-      </Section>
-      <Section id="awards" title="Awards">
-        <div className="awards-list">
-          {awardYears.map((year) => (
-            <div className="award-year" key={year}>
-              <h3>{year}</h3>
-              <ul>
-                {awards
-                  .filter((award) => award.year.startsWith(year))
-                  .map((award) => (
-                    <li key={award.id}>
-                      <time dateTime={award.year}>
-                        {award.year.length > 4
-                          ? new Date(
-                              `${award.year}-01T00:00:00Z`,
-                            ).toLocaleDateString("en-US", {
-                              month: "short",
-                              timeZone: "UTC",
-                            })
-                          : award.year}
-                      </time>
-                      <span>{award.title}</span>
-                    </li>
-                  ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </Section>
+      {homeSectionVisibility.service && (
+        <Section id="service" title="Academic service">
+          <ul className="service-list">
+            {academicService.map((service) => (
+              <li key={service.id}>
+                <strong>{service.role}</strong>{" "}
+                <RichText content={service.description} />
+                {service.githubBadge && (
+                  <img
+                    className="stars-badge"
+                    src={service.githubBadge}
+                    alt="GitHub repository stars"
+                    height="20"
+                    loading="lazy"
+                  />
+                )}
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+      {homeSectionVisibility.awards && (
+        <Section id="awards" title="Awards">
+          <div className="awards-list">
+            {awardYears.map((year) => (
+              <div className="award-year" key={year}>
+                <h3>{year}</h3>
+                <ul>
+                  {awards
+                    .filter((award) => award.year.startsWith(year))
+                    .map((award) => (
+                      <li key={award.id}>
+                        <time dateTime={award.year}>
+                          {award.year.length > 4
+                            ? new Date(
+                                `${award.year}-01T00:00:00Z`,
+                              ).toLocaleDateString("en-US", {
+                                month: "short",
+                                timeZone: "UTC",
+                              })
+                            : award.year}
+                        </time>
+                        <span>{award.title}</span>
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </Section>
+      )}
       {latestPosts.length > 0 && (
         <Section
           id="writing"

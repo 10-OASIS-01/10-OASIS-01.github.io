@@ -27,13 +27,23 @@ export const socialLinks: SocialLinks = {
   x: "https://x.com/yibinleonliu",
 };
 
+// These sections can be restored together with their navigation links here.
+export const homeSectionVisibility = {
+  service: false,
+  awards: false,
+};
+
 export const navigationMenu: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "News", href: "/#news" },
   { label: "Publications", href: "/#publications" },
   { label: "Experience", href: "/#industry" },
-  { label: "Service", href: "/#service" },
-  { label: "Awards", href: "/#awards" },
+  ...(homeSectionVisibility.service
+    ? [{ label: "Service", href: "/#service" }]
+    : []),
+  ...(homeSectionVisibility.awards
+    ? [{ label: "Awards", href: "/#awards" }]
+    : []),
   { label: "Misc", href: "/#misc" },
   { label: "Blog", href: "/blog/" },
   { label: "CV", href: assets.cv, external: true },

@@ -18,6 +18,7 @@ export {
   assets,
   images,
   socialLinks,
+  homeSectionVisibility,
   navigationMenu,
   siteMetadata,
   footerContent,
