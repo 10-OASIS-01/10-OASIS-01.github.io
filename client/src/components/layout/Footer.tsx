@@ -5,11 +5,16 @@ import {
   socialLinks,
   footerContent,
 } from "@/content";
+import visitorMap from "@/content/visitor-map.json";
 import { useState } from "react";
 
-const visitorStatsUrl = "https://mapmyvisitors.com/web/1c2mr";
-const liveVisitorMapUrl =
-  "https://mapmyvisitors.com/map.png?d=OsdhPxdEczfiTFHwqskcKzqDSwDY6eYWewwj-JzD56E&cl=c1cbd0&w=400&t=tt&co=f2f3f1&ct=465760";
+const snapshotDate = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "Asia/Shanghai",
+}).format(new Date(visitorMap.snapshotCapturedAt));
+const snapshotUrl = `/assets/visitor-map-snapshot.png?v=${encodeURIComponent(visitorMap.snapshotCapturedAt)}`;
 
 export default function Footer() {
   const [liveMapReady, setLiveMapReady] = useState(false);
@@ -68,7 +73,7 @@ export default function Footer() {
             <div className="visitor-heading">
               <p id="visitor-title">Visitors</p>
               <a
-                href={visitorStatsUrl}
+                href={visitorMap.statisticsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -78,13 +83,13 @@ export default function Footer() {
             <a
               className="visitor-frame"
               data-live={liveMapReady}
-              href={visitorStatsUrl}
+              href={visitorMap.statisticsUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Open visitor map and statistics on MapMyVisitors"
             >
               <img
-                src="/assets/visitor-map-snapshot.png"
+                src={snapshotUrl}
                 alt=""
                 width="400"
                 height="208"
@@ -93,7 +98,7 @@ export default function Footer() {
               />
               <img
                 className="visitor-live-map"
-                src={liveVisitorMapUrl}
+                src={visitorMap.liveImageUrl}
                 alt=""
                 width="400"
                 height="208"
@@ -106,7 +111,10 @@ export default function Footer() {
             </a>
             {!liveMapReady && (
               <p className="visitor-caption">
-                Map snapshot · <time dateTime="2026-12-25">Dec 25, 2026</time>
+                Map snapshot ·{" "}
+                <time dateTime={visitorMap.snapshotCapturedAt}>
+                  {snapshotDate}
+                </time>
               </p>
             )}
           </section>

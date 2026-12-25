@@ -17,6 +17,9 @@ on:
       - "vitest.config.ts"
       - ".github/workflows/deploy.yml"
   workflow_dispatch:
+  schedule:
+    # GitHub Actions schedules use UTC. This is 09:17 in China.
+    - cron: "17 1 * * *"
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
@@ -72,10 +75,19 @@ jobs:
       - name: Test
         run: pnpm test
 
+      - name: Prepare visitor map snapshot
+        if: github.repository == '10-OASIS-01/10-OASIS-01.github.io'
+        env:
+          REFRESH_VISITOR_MAP: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+        run: node scripts/prepare-visitor-map.mjs
+
       - name: Build project
         run: pnpm build
         env:
           NODE_ENV: production
+
+      - name: Publish visitor map metadata
+        run: cp client/src/content/visitor-map.json dist/public/assets/visitor-map-state.json
 
       - name: Create 404.html for SPA routing
         run: |
